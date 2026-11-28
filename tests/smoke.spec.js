@@ -148,6 +148,10 @@ test('the about page has the artist statement, links back to the game, and passe
   await expect(page.locator('h2', { hasText: 'Artist statement' })).toBeVisible()
   await expect(page.getByText('nobody gets to learn the course')).toBeVisible()
   await expect(page.locator('a[href="/"]')).toHaveText('Play Wave Jump')
+  for (const selector of ['meta[property="og:image"]', 'script[type="application/ld+json"]']) {
+    await expect(page.locator(selector)).toHaveCount(1)
+  }
+  JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
     .analyze()
