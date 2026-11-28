@@ -38,7 +38,7 @@ To embed the game, give the iframe `allow="fullscreen; autoplay"` and
 `allowfullscreen`. Embedded, it starts muted and the speaker button turns sound
 on.
 
-The default branch is `develop`. Every push to `master` runs lint and the tests
+Every push to `master` runs lint and the tests
 in GitHub Actions, then deploys `dist/` to GitHub Pages.
 
 ## Credits
