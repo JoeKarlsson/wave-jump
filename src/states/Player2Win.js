@@ -16,24 +16,8 @@ export default class extends Phaser.State {
     image.anchor.set(0.5)
     image.smoothed = true
 
-    const mask = new Phaser.Rectangle()
-    mask.setTo(0, 0, this.game.cache.getImage('player2').width / 2, this.game.cache.getImage('player2').height)
-
-    //  Tween the rasters
-    this.game.add.tween(mask).to(
-      {y: -(mask.height)},
-      2000,
-      Phaser.Easing.Sinusoidal.InOut,
-      true,
-      0,
-      100,
-      true
-    )
-
-    //  Tween the image
     this.game.add.tween(image.scale).to({ x: 2, y: 2 }, 2000, Phaser.Easing.Quartic.InOut, true, 0, 100, true)
 
-    // Text
     let text = this.add.text(this.world.centerX, this.world.centerY + 300, 'Click or press the spacebar for the next round', {
       font: '40px Arial',
       fill: '#dddddd',

@@ -1,8 +1,20 @@
 import js from '@eslint/js'
 import globals from 'globals'
 
+// Comments that excuse unfinished code fail lint: finish the code, or open an issue and use eslint-disable-next-line with its link
+const excuseCommentTerms = [
+  'todo', 'fixme', 'xxx', 'for now', 'temporary', 'temporarily', 'placeholder', 'stopgap',
+  'quick fix', 'quick hack', 'hack', 'hacky', 'kludge', 'band-aid', 'good enough',
+  'not implemented', 'not yet implemented'
+]
+
 export default [
   js.configs.recommended,
+  {
+    rules: {
+      'no-warning-comments': ['error', { terms: excuseCommentTerms, location: 'anywhere' }]
+    }
+  },
   {
     files: ['src/**/*.js'],
     languageOptions: {

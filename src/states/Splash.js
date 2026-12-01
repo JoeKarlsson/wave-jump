@@ -19,24 +19,8 @@ export default class extends Phaser.State {
     image.anchor.set(0.5)
     image.smoothed = true
 
-    const mask = new Phaser.Rectangle()
-    mask.setTo(0, 0, this.game.cache.getImage('title').width / 2, this.game.cache.getImage('title').height)
-
-    //  Tween the rasters
-    this.game.add.tween(mask).to(
-      {y: -(mask.height)},
-      3000,
-      Phaser.Easing.Sinusoidal.InOut,
-      true,
-      0,
-      100,
-      true
-    )
-
-    //  Tween the image
     this.game.add.tween(image.scale).to({ x: 4, y: 4 }, 3000, Phaser.Easing.Quartic.InOut, true, 0, 100, true)
 
-    // Text
     let text = this.add.text(this.world.centerX, this.world.centerY + 300, 'Click or press the spacebar to start', {
       font: '75px Arial',
       fill: '#dddddd',
@@ -46,7 +30,6 @@ export default class extends Phaser.State {
   }
 
   create () {
-    // Game Music
     let music = this.game.add.audio('Ferrari')
     music.loopFull(0.6)
 

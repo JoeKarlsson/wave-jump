@@ -30,7 +30,7 @@ export default class GameState extends Phaser.State {
   initWaves () {
     this.waves = this.game.add.group()
     this.waves.x = -this.WAVE_LENGTH * 2
-    this.waves.y = this.game.world.height / 2 // + this.game.rnd.between(-100, 100) randomizes the inital wave position
+    this.waves.y = this.game.world.height / 2
     this.waves.enableBody = true
     this.waves.physicsBodyType = Phaser.Physics.ARCADE
     this.waves.collideWorldBounds = true
@@ -49,11 +49,6 @@ export default class GameState extends Phaser.State {
       wave.body.immovable = true
       wave.body.allowGravity = false
     }
-  }
-
-  newWave () {
-    this.initWaves()
-    this.waves.destroy()
   }
 
   initRaceGate () {
@@ -105,11 +100,9 @@ export default class GameState extends Phaser.State {
   initGravity () {
     this.game.physics.startSystem(Phaser.Physics.ARCADE)
 
-    // Enable physics on those sprites
     this.game.physics.enable([this.player1, this.player1Clone1, this.player1Clone2,
       this.player2, this.player2Clone1, this.player2Clone2], Phaser.Physics.ARCADE)
 
-    // initialize players and clones
     this.player1.body.collideWorldBounds = true
     this.player1.body.checkCollision.up = false
     this.player1.body.gravity.y = this.defaultGravity
@@ -223,7 +216,6 @@ export default class GameState extends Phaser.State {
     this.initWaves()
     this.initRaceGate()
 
-    // create gravity (player objecto only currently)
     this.initGravity()
 
     this.game.add.existing(this.player1)
@@ -233,7 +225,6 @@ export default class GameState extends Phaser.State {
     this.game.add.existing(this.player2Clone1)
     this.game.add.existing(this.player2Clone2)
 
-    //  In this example we'll create 4 specific keys (up, down, left, right) and monitor them in our update function
     this.upKey = this.game.input.keyboard.addKey(Phaser.Keyboard.UP)
     this.spaceBar = this.game.input.keyboard.addKey(Phaser.Keyboard.SPACEBAR)
     this.wKey = this.game.input.keyboard.addKey(Phaser.Keyboard.W)
@@ -247,9 +238,6 @@ export default class GameState extends Phaser.State {
     this.rightKey = this.game.input.keyboard.addKey(Phaser.Keyboard.RIGHT)
     this.dKey = this.game.input.keyboard.addKey(Phaser.Keyboard.D)
 
-    // adds randomized waves
-
-    // this.game.time.events.repeat(Phaser.Timer.SECOND * 5, 10, this.newWave, this)
   }
 
   render () {
@@ -258,7 +246,6 @@ export default class GameState extends Phaser.State {
     this.player1Diving = this.sKey.isDown
     this.player2Diving = this.downKey.isDown
 
-    // PLAYER1 KEYBOARD MAPPING
     if (this.wKey.isDown && (this.player1.body.touching.down || this.player1.body.onFloor())) {
       this.player1.body.velocity.y = -this.defaultVelocity * 4
       this.player1Clone1.body.velocity.y = -this.defaultVelocity * 4
@@ -277,7 +264,6 @@ export default class GameState extends Phaser.State {
       this.player1.body.velocity.x += 1600
     }
 
-    // PLAYER2 KEYBOARD MAPPING
     if (this.upKey.isDown && (this.player2.body.touching.down || this.player2.body.onFloor())) {
       this.player2.body.velocity.y = -this.defaultVelocity * 4
       this.player2Clone1.body.velocity.y = -this.defaultVelocity * 4
@@ -344,10 +330,6 @@ export default class GameState extends Phaser.State {
     const diving = player.name.startsWith('Player1') ? this.player1Diving : this.player2Diving
     return !diving
   }
-
-  // Players do not move. I think that they are locked onto the waves that
-  // they collided with
-  collisionHandler (_obj1, _obj2) {}
 
   dummyCollisionHandler (_obj1, _obj2) {}
 
