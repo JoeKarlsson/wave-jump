@@ -9,9 +9,13 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    cooldown:
+      default-days: 7
   - package-ecosystem: github-actions
     directory: /
     # GitHub's default branch is develop, but master is the one that deploys
     target-branch: master
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
