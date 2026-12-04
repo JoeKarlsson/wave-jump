@@ -20,7 +20,7 @@
 		"url": "https://github.com/JoeKarlsson/wave-jump.git"
 	},
 	"dependencies": {
-		"phaser-ce": "2.21.0"
+		"phaser-ce": "2.22.0"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "4.14.0",
