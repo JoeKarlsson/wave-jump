@@ -103,6 +103,8 @@ test.describe('small window', () => {
   test('scales the 1920x1080 game down to fit, like the embed on joekarlsson.com', async ({ page }) => {
     await page.goto('/')
     await page.waitForFunction(() => window.game?.state.current === 'Splash')
+    // Boot.js shows the canvas only once Phaser has scaled it; measuring sooner raced it in WebKit
+    await expect(page.locator('#content canvas')).toBeVisible()
     const box = await page.locator('#content canvas').boundingBox()
     expect(box.width).toBeLessThanOrEqual(960)
     expect(box.height).toBeLessThanOrEqual(540)
