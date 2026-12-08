@@ -66,7 +66,7 @@ Page control buttons: 44x44px, radius 6px, no border or shadow. About page image
 
 **Players**: both use the same `player.webp` sprite with two clones each; they are told apart only by the red or blue particle trail while moving.
 
-**Links** (about, notice, 404): cyan on the about page with a 3px white focus outline; browser defaults on the notice and 404. Hover not styled.
+**Links** (about, notice, 404): cyan on the about page with a 3px white focus outline; browser defaults on the notice and 404. The about page's closing `.links` row and the phone notice's links get 0.5rem block padding so each is a 44px tap target. Hover not styled.
 
 ## Motion
 
