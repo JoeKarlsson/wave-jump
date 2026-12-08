@@ -42,6 +42,7 @@ Bangers is self-hosted (`assets/fonts/bangers-latin.woff2`, `font-display: block
 ## Layout
 
 - Game: fixed 1920x1080 world (`src/main.js`), scaled with Phaser `SHOW_ALL` and centered, navy bars around it (`Boot.js`). Same on a laptop and at 2560px; only the bars change.
+- Backgrounds: the 2048x1583 (4:3) art is cropped to the 16:9 world like `object-fit: cover`, centered, never stretched: `addCoverBackground` in `src/utils.js` on the title, game and win screens, and `object-fit: cover` on the HTML poster.
 - Before Phaser is ready, the title background is a fixed poster letterboxed to 16:9 (`width: min(100vw, 100svh * 16 / 9)`).
 - Scoreboard: player 1 at x = width/12, player 2 at x = width/1.09; labels 150px and numbers 100px above the bottom.
 - Title and win screens: image centered 50px above middle, prompt 300px below middle.
@@ -95,6 +96,5 @@ No DECISIONS.md verdicts exist yet. Patterns the code holds to:
 - No reduced-motion handling for the pulsing logo, win screens or wave.
 - Pressed states of the page controls are not styled; link hover is not styled anywhere; the notice and 404 links have no custom focus ring.
 - The two players are the same sprite and color at rest; only the moving trails tell them apart.
-- The title background (2048x1583) is stretched to 16:9 both in the poster and on the canvas.
 - The grey `#dddddd` prompt sits over the bright title art; its contrast has not been measured.
 - Colors inside the painted images are not listed.

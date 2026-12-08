@@ -1,5 +1,5 @@
 const Phaser = window.Phaser
-import { centerGameObjects } from '../utils'
+import { centerGameObjects, addCoverBackground } from '../utils'
 
 export default class extends Phaser.State {
   init () {}
@@ -8,9 +8,7 @@ export default class extends Phaser.State {
     // The HTML poster covers loading; the title screen takes over from here
     document.querySelector('.poster').remove()
 
-    const titleBg = this.game.add.image(0, 0, 'titleBg')
-    titleBg.width = this.game.width
-    titleBg.height = this.game.height
+    addCoverBackground(this.game, 'titleBg')
 
     const effect = this.game.make.bitmapData()
     effect.load('title')

@@ -1,13 +1,11 @@
 const Phaser = window.Phaser
-import { centerGameObjects } from '../utils'
+import { centerGameObjects, addCoverBackground } from '../utils'
 
 export default class extends Phaser.State {
   init () {}
 
   preload () {
-    const titleBg = this.game.add.image(0, 0, 'background')
-    titleBg.width = this.game.width
-    titleBg.height = this.game.height
+    addCoverBackground(this.game, 'background')
 
     const effect = this.game.make.bitmapData()
     effect.load('player2')

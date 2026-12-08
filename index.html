@@ -153,6 +153,8 @@
         width: min(100vw, 100svh * 16 / 9);
         height: auto;
         aspect-ratio: 16 / 9;
+        /* The art is 4:3: crop it like the canvas does (addCoverBackground), don't stretch it */
+        object-fit: cover;
         pointer-events: none;
       }
       #content canvas {

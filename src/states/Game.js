@@ -1,6 +1,7 @@
 const Phaser = window.Phaser
 import Player from '../sprites/Player'
 import { trackEvent } from '../analytics'
+import { addCoverBackground } from '../utils'
 
 export default class GameState extends Phaser.State {
   init () {
@@ -207,9 +208,7 @@ export default class GameState extends Phaser.State {
     } else {
       trackEvent('Replay')
     }
-    const background = this.game.add.image(0, 0, 'background')
-    background.width = this.game.width
-    background.height = this.game.height
+    addCoverBackground(this.game, 'background')
 
     this.initScoreBoard()
     this.initPlayers()
