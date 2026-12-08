@@ -41,14 +41,21 @@ Bangers is self-hosted (`assets/fonts/bangers-latin.woff2`, `font-display: block
 
 ## Layout
 
-- Game: fixed 1920x1080 world (`src/main.js`), scaled with Phaser `SHOW_ALL` and centered, navy bars around it (`Boot.js`). Same on a laptop and at 2560px; only the bars change.
+- Game: fixed 1920x1080 world (`src/main.js`); see Responsive behavior for how it scales.
 - Backgrounds: the 2048x1583 (4:3) art is cropped to the 16:9 world like `object-fit: cover`, centered, never stretched: `addCoverBackground` in `src/utils.js` on the title, game and win screens, and `object-fit: cover` on the HTML poster.
-- Before Phaser is ready, the title background is a fixed poster letterboxed to 16:9 (`width: min(100vw, 100svh * 16 / 9)`).
 - Scoreboard: player 1 at x = width/12, player 2 at x = width/1.09; labels 150px and numbers 100px above the bottom.
 - Title and win screens: image centered 50px above middle, prompt 300px below middle.
 - Page controls: fixed bottom-right, 12px in (or the safe-area inset), 8px gap.
-- Phones and tablets (`(hover: none) and (pointer: coarse)`): the game, poster and controls are hidden and a centered cream notice says it needs a keyboard.
 - About page: one column, max 36rem, padding 3rem top, 4rem bottom.
+
+## Responsive behavior
+
+- **Breakpoints**: no width breakpoints. The one media query that changes the layout is `(hover: none) and (pointer: coarse)` (`index.html`), mirrored in JS by `matchMedia` in `src/main.js`: on phones and tablets the poster, game and page controls are hidden, Phaser never starts, and a centered cream (`#edeec9`) notice says the game needs two players and a keyboard, with a link to open it on a computer and one to the about page.
+- **Canvas scaling**: Phaser CE `ScaleManager.SHOW_ALL`, centered both ways (`src/states/Boot.js`), fits the 1920x1080 world inside the window without cropping, with navy `#0a0f3c` bars on whichever sides don't match 16:9. `#content` is `100svh` and `html, body` are `overflow: hidden`. The renderer is `Phaser.AUTO` at the default resolution of 1 (`src/main.js`), so on 2x screens the canvas is CSS-scaled rather than drawn at device pixel ratio.
+- **First paint**: until Phaser has scaled the canvas, the title art is a fixed poster letterboxed to 16:9 (`width: min(100vw, 100svh * 16 / 9)`, `object-fit: cover`), so the first paint matches the canvas.
+- **Phone (390 px) and 320 px**: a phone sees only the keyboard notice, one column with `max(1rem, env(safe-area-inset-left))` padding and 32ch paragraphs; a narrow desktop window gets the game, letterboxed. No sideways scroll on the game page or the about page at 320, 390 or 1440 px, with and without phone emulation (checked headless, 2026-12-08).
+- **Wide (2560 px)**: the 16:9 world fills a 2560x1440 screen exactly; on other ratios the navy bars take the rest. The about page stays 36rem wide.
+- **Touch**: no touch controls; the game is keyboard only (W/A/S/D and the arrow keys, space to start), which is why touch-only devices get the notice. The page controls are 44x44px, fixed bottom right at `max(12px, env(safe-area-inset-*))`. Notice and about-page links are padded to 44px tall.
 
 ## Shapes and depth
 
