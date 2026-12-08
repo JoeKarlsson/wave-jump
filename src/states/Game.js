@@ -14,7 +14,6 @@ export default class GameState extends Phaser.State {
     this.waves = null
     this.roundOver = false
     this.game.scaleRatio = 0.1
-    this.goingUp = true
     this.startTime = this.game.time.time
     this.defaultVelocity = 450
     this.defaultGravity = 3500
@@ -300,28 +299,11 @@ export default class GameState extends Phaser.State {
 
   animateWaves () {
     this.count += 1
-    var i = 0
-    var amp = this.game.rnd.between(100, 200)
-    this.waves.forEach(function (currentWave) {
-      if (this.goingUp) {
-        var x = i * 0.1 + this.count
-        var y = Math.sin(0.3 * x) * amp
-        currentWave.body.velocity.y = y * 2
-
-        if (amp > 300) {
-          this.goingUp = false
-        }
-      } else {
-        x = i * 0.1 + this.count
-        y = Math.sin(0.3 * x) * amp
-        currentWave.body.velocity.y = y * 2
-
-        if (amp < 10) {
-          this.goingUp = true
-        }
-      }
-      i++
-    }, this)
+    const amp = this.game.rnd.between(100, 200)
+    this.waves.children.forEach((currentWave, i) => {
+      const x = i * 0.1 + this.count
+      currentWave.body.velocity.y = Math.sin(0.3 * x) * amp * 2
+    })
   }
 
   // Holding dive (S or down) lets that player and their clones drop through the wave
