@@ -1,0 +1,4 @@
+Contact: https://github.com/JoeKarlsson/wave-jump/security/advisories/new
+Expires: 2027-12-09T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://wavejump.joekarlsson.com/.well-known/security.txt

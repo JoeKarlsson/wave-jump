@@ -50,6 +50,8 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: './dist'
+          # Without it the action drops dot folders, and /.well-known/security.txt never reaches the site
+          include-hidden-files: true
 
   deploy:
     if: github.ref == 'refs/heads/master'
